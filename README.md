@@ -1,20 +1,13 @@
-# Elegant Personal Portfolio
+# Triptyk — Consultancy and travel
 
-A minimalist, responsive personal portfolio starter built with Astro.
+A responsive consultancy and travel website built with Astro.
 
-## 1. Personalise the content
+## 1. Update the site
 
-Open `src/pages/index.astro` and replace:
-- `Your Name`
-- `Your profession / field`
-- The introduction and About copy (currently a general consultant-focused draft)
-- Project titles, descriptions and dates
-- Experience and education entries
-- `Add your preferred contact email`
-- Social profile URLs
-- `[Your City]`
-
-You can add a portrait or project images later.
+- Edit the homepage and contact form in `src/pages/index.astro`.
+- The shared header, footer, metadata, typography and visual system are in `src/layouts/SiteLayout.astro`.
+- Brand assets, including the logo, favicon set and social preview image, are in `public/assets/`.
+- The contact form uses Netlify Forms and returns to the Astro thank-you page.
 
 ## 2. Run locally
 

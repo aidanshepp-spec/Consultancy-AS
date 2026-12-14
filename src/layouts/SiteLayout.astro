@@ -1,0 +1,533 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "Triptyk | Consulting and travel",
+  description = "Triptyk is a consultancy and travel brand. Clear advice and well-planned journeys.",
+  noindex = false
+} = Astro.props;
+const contactEmail = "aidan.sheppard@triptyk.co.uk";
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4EFE6" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/triptyk-favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/triptyk-favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/assets/triptyk-favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Triptyk home">
+          <img src="/assets/triptyk-symbol.svg" alt="" width="40" height="32" />
+          <span class="wm">t<span class="wm-r">r</span><span class="wm-i">i</span><span class="wm-p">p</span><span class="wm-t">t</span><i class="wm-y">y</i>k</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/#consulting">Consulting</a>
+          <a href="/#travel">Travel</a>
+          <a href="/#approach">How we work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Triptyk home">
+          <img src="/assets/triptyk-symbol.svg" alt="" width="32" height="26" />
+          <span class="wm">t<span class="wm-r">r</span><span class="wm-i">i</span><span class="wm-p">p</span><span class="wm-t">t</span><i class="wm-y">y</i>k</span>
+        </a>
+        <small>&copy; {new Date().getFullYear()} Triptyk. <a href={`mailto:${contactEmail}`}>{contactEmail}</a></small>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --navy: #101f50;
+    --blue: #0879e8;
+    --teal: #25cfc4;
+    --orange: #e8601c;
+    --bone: #f4efe6;
+    --stone: #e4dccb;
+    --ink: #101f50;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1180px;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    padding: 0.7rem 1rem;
+    background: var(--navy);
+    color: var(--bone);
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: clamp(2.9rem, 6.2vw, 5.4rem);
+    line-height: 1.02;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+  }
+
+  .section {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .section--stone {
+    background: var(--stone);
+  }
+
+  .wm {
+    font-family: var(--serif);
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .wm-i {
+    margin-left: 0.01em;
+  }
+
+  .wm-p {
+    margin-left: -0.01em;
+  }
+
+  .wm-t {
+    margin-left: -0.012em;
+  }
+
+  .wm-y {
+    margin-left: -0.02em;
+    color: var(--orange);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: auto;
+    height: 32px;
+  }
+
+  .brand .wm {
+    font-size: 2.1rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    font-size: 0.98rem;
+  }
+
+  .nav a {
+    padding: 0.35rem 0;
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+  }
+
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .hero h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero p {
+    max-width: 34ch;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 1.05rem 1.7rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--navy);
+    color: var(--bone);
+    font: 500 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: #1b2f78;
+    text-decoration: none;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: auto;
+  }
+
+  .route path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.8s cubic-bezier(0.5, 0, 0.2, 1) 0.35s forwards;
+  }
+
+  .route circle {
+    opacity: 0;
+    animation: pop 0.5s ease-out 1.9s forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pop {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .practices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .practice {
+    padding-top: 1.5rem;
+    border-top: 4px solid var(--blue);
+  }
+
+  .practice--travel {
+    border-top-color: var(--orange);
+  }
+
+  .practice h2 {
+    margin-bottom: 1rem;
+  }
+
+  .practice ul {
+    margin: 1.25rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .practice li {
+    margin-bottom: 0.4rem;
+  }
+
+  .practice .more {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-weight: 500;
+  }
+
+  .section-head {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step-badge {
+    display: flex;
+    align-items: flex-end;
+    height: 150px;
+    margin-bottom: 1.25rem;
+    padding: 0 1.25rem 0.6rem;
+    color: var(--navy);
+    font: 400 4.5rem/1 var(--serif);
+  }
+
+  .step:nth-child(1) .step-badge {
+    border-radius: 14px 0 14px 0;
+    background: var(--blue);
+  }
+
+  .step:nth-child(2) .step-badge {
+    border-radius: 0 14px 0 14px;
+    background: var(--teal);
+  }
+
+  .step:nth-child(3) .step-badge {
+    border-radius: 14px 0 14px 0;
+    background: var(--orange);
+  }
+
+  .step h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .about p {
+    max-width: 32ch;
+    margin: 0;
+    font: 400 clamp(1.6rem, 3vw, 2.35rem)/1.3 var(--serif);
+  }
+
+  .contact .wrap {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .contact h2 {
+    margin-bottom: 1rem;
+  }
+
+  form {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--navy);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .hp {
+    display: none;
+  }
+
+  form .btn {
+    justify-self: start;
+  }
+
+  .site-footer {
+    padding-block: 2.5rem;
+    background: var(--navy);
+    color: var(--bone);
+  }
+
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .site-footer .brand img {
+    height: 26px;
+  }
+
+  .site-footer .brand .wm {
+    font-size: 1.8rem;
+  }
+
+  .site-footer small {
+    font-size: 0.9rem;
+  }
+
+  .simple {
+    padding-block: clamp(4rem, 12vw, 9rem);
+  }
+
+  .simple h1 {
+    margin-bottom: 1rem;
+  }
+
+  .visually {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .nb {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .hero .wrap,
+    .practices,
+    .contact .wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+      max-width: 420px;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .step-badge {
+      height: 110px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .route path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+
+    .route circle {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
